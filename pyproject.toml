@@ -1,0 +1,22 @@
+[project]
+name = "meetmind"
+version = "1.0.0"
+description = "Turns meeting recordings into transcripts, summaries and action items"
+requires-python = ">=3.11"
+# Dependencies are pinned in requirements.txt and requirements-dev.txt.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
